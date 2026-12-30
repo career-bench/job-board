@@ -187,14 +187,14 @@ $('people').addEventListener('click',e=>{const b=e.target.closest('button[data-p
   badge()}
  let waiters=[];function loadPosters(then){if(PS){then&&then();return}if(then)waiters.push(then);if(loading)return;loading=true;
   fetch('data/hyunwoo/posters.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).then(d=>{PS=(d.items||[]).filter(x=>x&&x.site&&x.id)}).catch(()=>{PS=[]}).then(()=>{loading=false;badge();const w=waiters;waiters=[];w.forEach(f=>f())})}
- const _setTab=setTab;let firstTab=true;const wantPoster=QP.get('tab')==='poster';
+ const _setTab=setTab;let autoTab=true;const wantPoster=QP.get('tab')==='poster';
  setTab=function(t){
-  if(firstTab){firstTab=false;if(wantPoster&&t==='today')t='poster'}
+  if(autoTab&&t==='today'){autoTab=false;if(wantPoster)t='poster'}
   if(t==='poster'){tab='poster';['t-today','t-open','t-arch','t-poster'].forEach(id=>{const b=$(id);if(b)b.classList.toggle('on',id==='t-poster')});
    $('today').hidden=true;$('filters').style.display='none';$('list').hidden=true;$('top5').hidden=true;$('arch').hidden=true;sec.hidden=false;
    loadPosters(renderPoster);renderPoster();return}
   sec.hidden=true;_setTab(t)};
- btn.onclick=()=>setTab('poster');
+ btn.onclick=()=>{autoTab=false;setTab('poster')};['t-today','t-open','t-arch'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>{autoTab=false},true)});
  sec.addEventListener('change',e=>{const i=e.target.closest('input[data-pk]');if(!i)return;const chk=loadChk();
   if(i.checked)chk[i.dataset.pk]={at:kstDate(NOW)};else delete chk[i.dataset.pk];saveChk(chk);renderPoster()});
  loadPosters(()=>{badge();if(wantPoster&&tab!=='poster'&&!document.body.classList.contains('cmode'))setTab('poster')});

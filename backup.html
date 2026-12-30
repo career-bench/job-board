@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>잡보드 기록 백업</title>
+<style>
+  body { max-width: 38rem; margin: 3rem auto; padding: 0 1.25rem; font: 1rem/1.7 system-ui, sans-serif; color-scheme: light dark; }
+  button, input { font: inherit; max-width: 100%; }
+</style>
+<main>
+  <p><a href="./">← 잡보드</a></p>
+  <h1>잡보드 기록 백업</h1>
+  <p>지원 상태와 화면 설정을 JSON 파일로 저장하거나 복원합니다. 파일은 이 브라우저에서만 처리됩니다.</p>
+  <button id="download" type="button">백업 파일 내려받기</button>
+  <p><label for="restore">백업 파일 복원</label><br>
+    <input id="restore" type="file" accept=".json,application/json">
+  </p>
+  <p id="result" role="status"></p>
+</main>
+<script>
+  const status = document.getElementById('result');
+  const isBoardKey = key => /^(jobboard-|contest-status-|sidegig-status-|benefit-status-)/.test(key)
+    || ['contestboard-top', 'sidegigboard-top', 'benefitboard-top'].includes(key);
+
+  document.getElementById('download').addEventListener('click', () => {
+    try {
+      const entries = Object.keys(localStorage).filter(isBoardKey)
+        .map(key => [key, localStorage.getItem(key)]);
+      const file = new Blob([JSON.stringify({ app: 'job-board', version: 1, entries }, null, 2)],
+        { type: 'application/json' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'job-board-backup.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = entries.length + '개 항목을 백업했습니다.';
+    } catch {
+      status.textContent = '브라우저 저장소를 읽을 수 없습니다.';
+    }
+  });
+
+  document.getElementById('restore').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    let restored = 0;
+    try {
+      const backup = JSON.parse(await file.text());
+      if (backup?.app !== 'job-board' || backup.version !== 1 || !Array.isArray(backup.entries)
+        || !backup.entries.every(entry => Array.isArray(entry) && entry.length === 2
+          && typeof entry[0] === 'string' && isBoardKey(entry[0]) && typeof entry[1] === 'string')) {
+        throw new Error('잡보드 백업 파일을 선택해 주세요.');
+      }
+      let skipped = 0;
+      for (const [key, value] of backup.entries) {
+        if (localStorage.getItem(key) !== null) {
+          skipped++;
+          continue;
+        }
+        localStorage.setItem(key, value);
+        restored++;
+      }
+      status.textContent = restored + '개 항목을 복원했습니다.'
+        + (skipped ? ' 이미 값이 있는 ' + skipped + '개 항목은 기존 값을 유지했습니다.' : '');
+    } catch (error) {
+      status.textContent = '복원한 항목 ' + restored + '개. ' + error.message;
+    } finally {
+      event.target.value = '';
+    }
+  });
+</script>
+</html>

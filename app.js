@@ -147,3 +147,55 @@ $('people').addEventListener('click',e=>{const b=e.target.closest('button[data-p
  const k=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
  Promise.allSettled([get(''),get('?start='+k)]).then(([t,d])=>{if(t.status!=='fulfilled')return;const el=$('visits');
   el.textContent='👀 방문자 '+fmt(t.value.count)+(d.status==='fulfilled'?' · 오늘 '+fmt(d.value.count):'');el.hidden=false})})();
+
+/* 🖼 포스터 확인 탭 (hyunwoo only) — data/hyunwoo/posters.json, 확인함 상태는 localStorage */
+(function(){
+ if(P!=='hyunwoo')return;
+ const PKEY='jobboard-poster-checked',KEEP_DAYS=3;
+ const btn=document.createElement('button');btn.type='button';btn.id='t-poster';btn.innerHTML='🖼 포스터 <span class="pcnt" id="pcnt" hidden></span>';
+ $('tabs').appendChild(btn);
+ const sec=document.createElement('section');sec.id='poster';sec.hidden=true;sec.setAttribute('aria-label','포스터 확인');
+ $('arch').insertAdjacentElement('afterend',sec);
+ let PS=null,loading=false;
+ const loadChk=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){return {}}};
+ const saveChk=c=>{try{localStorage.setItem(PKEY,JSON.stringify(c))}catch(e){}};
+ const dayNum=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null};
+ const todayNum=()=>today()/864e5;
+ const k=x=>x.site+':'+x.id;
+ const chkAt=c=>!c?'':(typeof c==='string'?c:(c.at||''));
+ function state(x,chk){const c=chk[k(x)];if(!c)return 'open';const d=dayNum(chkAt(c));if(d===null)return 'done';return todayNum()-d>=KEEP_DAYS?'gone':'done'}
+ function badge(){const b=$('pcnt');if(!b)return;if(!PS){b.hidden=true;return}const chk=loadChk();const n=PS.filter(x=>state(x,chk)==='open').length;b.textContent=n;b.hidden=false;b.classList.toggle('zero',n===0)}
+ function fmtD(s){const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?(+m[2])+'/'+(+m[3]):''}
+ function prow(x,chk){const done=state(x,chk)==='done',at=chkAt(chk[k(x)]);
+  const meta=[x.source,x.first_seen?'추가 '+fmtD(x.first_seen):'',x.reason].filter(Boolean).map(esc).join(' · ');
+  const url=x.url||'';
+  return '<div class="prow'+(done?' pdone':'')+'" data-pk="'+esc(k(x))+'">'
+   +'<label class="pchk"><input type="checkbox" data-pk="'+esc(k(x))+'" '+(done?'checked':'')+' aria-label="'+esc(x.company)+' 포스터 확인함"><span>확인함</span></label>'
+   +'<div class="rm"><div class="rt"><b>'+esc(x.company)+'</b>'+(done?' <span class="b pok">✅ 확인함'+(at?' '+esc(fmtD(at)):'')+'</span>':'')+'</div>'
+   +'<div class="rp">'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(x.title)+' ↗</a>':esc(x.title))+'</div>'
+   +'<div class="rs">'+meta+'</div></div>'
+   +(url?'<a class="rl" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="공고 열기">↗</a>':'')+'</div>'}
+ function renderPoster(){if(tab!=='poster')return;
+  if(!PS){sec.innerHTML='<p class="ainfo">불러오는 중…</p>';return}
+  const chk=loadChk();
+  const op=PS.filter(x=>state(x,chk)==='open').sort((a,b)=>String(b.first_seen).localeCompare(String(a.first_seen)));
+  const dn=PS.filter(x=>state(x,chk)==='done').sort((a,b)=>chkAt(chk[k(b)]).localeCompare(chkAt(chk[k(a)])));
+  sec.innerHTML='<div class="phead"><b>🖼 포스터 확인</b> <span>확인할 포스터 '+op.length+'건'+(dn.length?' · 확인함 '+dn.length+'건':'')+'</span>'
+   +'<p>아침 보고에서 읽지 못한 채용 포스터 공고예요. 공고를 열어 포스터를 보고 <b>확인함</b>을 체크하면 흐리게 아래로 내려가고, '+KEEP_DAYS+'일 뒤 목록에서 빠져요. 체크하지 않은 공고는 계속 남아 있어요. 체크 상태는 이 브라우저에만 저장돼요.</p></div>'
+   +(op.length?op.map(x=>prow(x,chk)).join(''):'<div class="tempty">확인할 포스터가 없어요.</div>')
+   +(dn.length?'<h3 class="mon psep">✅ 확인함 <small>'+dn.length+'건 · '+KEEP_DAYS+'일 뒤 사라져요</small></h3>'+dn.map(x=>prow(x,chk)).join(''):'');
+  badge()}
+ let waiters=[];function loadPosters(then){if(PS){then&&then();return}if(then)waiters.push(then);if(loading)return;loading=true;
+  fetch('data/hyunwoo/posters.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).then(d=>{PS=(d.items||[]).filter(x=>x&&x.site&&x.id)}).catch(()=>{PS=[]}).then(()=>{loading=false;badge();const w=waiters;waiters=[];w.forEach(f=>f())})}
+ const _setTab=setTab;let firstTab=true;const wantPoster=QP.get('tab')==='poster';
+ setTab=function(t){
+  if(firstTab){firstTab=false;if(wantPoster&&t==='today')t='poster'}
+  if(t==='poster'){tab='poster';['t-today','t-open','t-arch','t-poster'].forEach(id=>{const b=$(id);if(b)b.classList.toggle('on',id==='t-poster')});
+   $('today').hidden=true;$('filters').style.display='none';$('list').hidden=true;$('top5').hidden=true;$('arch').hidden=true;sec.hidden=false;
+   loadPosters(renderPoster);renderPoster();return}
+  sec.hidden=true;_setTab(t)};
+ btn.onclick=()=>setTab('poster');
+ sec.addEventListener('change',e=>{const i=e.target.closest('input[data-pk]');if(!i)return;const chk=loadChk();
+  if(i.checked)chk[i.dataset.pk]={at:kstDate(NOW)};else delete chk[i.dataset.pk];saveChk(chk);renderPoster()});
+ loadPosters(()=>{badge();if(wantPoster&&tab!=='poster'&&!document.body.classList.contains('cmode'))setTab('poster')});
+})();

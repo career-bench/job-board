@@ -1,0 +1,182 @@
+{
+ "updated": "2026-12-30T11:08+09:00",
+ "ignored": [
+  "jobkorea:50610780",
+  "jobkorea:50611237",
+  "saramin:55951802"
+ ],
+ "items": [
+  {
+   "site": "saramin",
+   "id": "55956012",
+   "source": "사람인",
+   "company": "(주)라이프믹스",
+   "title": "부산 AI 서비스 풀스택 개발자 채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55956012",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://pds.saramin.co.kr/recruit/recruit/202603/11/0b69ec_dfec-3020ef_recruit.png"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55954838",
+   "source": "사람인",
+   "company": "(주)엔키에이엑스",
+   "title": "[ANKEY AX (구 탑코미디어)] 회계 담당자 채용 (탑툰·탑툰챗)",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55954838",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://pds.saramin.co.kr/recruit/recruit/202612/29/db60f1_e078-cb8607_recruit.png"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55954796",
+   "source": "사람인",
+   "company": "(주)케이지파이낸셜",
+   "title": "[KG파이낸셜] 결제서비스 개발자 채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55954796",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://pds.saramin.co.kr/recruit/recruit/202605/12/bbec65_33d4-21a31d_recruit.png"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55953307",
+   "source": "사람인",
+   "company": "(주)모비콘텐츠테크",
+   "title": "[모비콘텐츠테크] 글로벌 이커머스 AI 자동화 매니저",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55953307",
+   "reason": "다운로드 실패",
+   "images": [
+    "https://imgraph.jobkorea.co.kr/images/jobkorea/AB4W-85MaadfNQ.jpg"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55950116",
+   "source": "사람인",
+   "company": "웅진프리드라이프신길사업단",
+   "title": "[관리직] 업계1위 27년 상반기 관리자(마케팅)후보 공개 채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55950116",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55949843",
+   "source": "사람인",
+   "company": "국토연구원",
+   "title": "2026년 3급행정원(일반행정) 공개채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55949843",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://www.saraminimage.co.kr/recruitimage/B.webp"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55942704",
+   "source": "사람인",
+   "company": "주식회사 인스",
+   "title": "IT S/W 영업 채용(신입/경력)",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55942704",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "saramin",
+   "id": "55941126",
+   "source": "사람인",
+   "company": "(주)에이비알",
+   "title": "이차전지 S/W 엔지니어 채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55941126",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://pds.saramin.co.kr/recruit/recruit/202611/26/7fa9e8_ffac-e32564_recruit.png"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "jobkorea",
+   "id": "50614688",
+   "source": "잡코리아",
+   "company": "리팟인터내셔널㈜",
+   "title": "[리팟인터내셔널] AI 비전 데이터 라벨링 및 스마트기기 검수 담당자 채용",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50614688",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "jobkorea",
+   "id": "50614055",
+   "source": "잡코리아",
+   "company": "㈜에이블짐정보",
+   "title": "[신입/경력] JAVA/JSP 프론트엔드/백엔드 개발자 정규직/프리랜서 채용",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50614055",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "jobkorea",
+   "id": "50613221",
+   "source": "잡코리아",
+   "company": "㈜메타론",
+   "title": "[경력직 채용] 프론트엔드 / AI·백엔드 / 서버 인프라·보안",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50613221",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "jobkorea",
+   "id": "50611831",
+   "source": "잡코리아",
+   "company": "씨믹스",
+   "title": "위니비니(WeenyBeeny) 각 부문 신입/경력 채용",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50611831",
+   "reason": "다운로드 실패",
+   "images": [
+    "https://imgraph.jobkorea.co.kr/images/jobkorea/Nto1xuUdQdfuzA.jpg"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  },
+  {
+   "site": "jasoseol",
+   "id": "107810",
+   "source": "자소설닷컴",
+   "company": "NHN waplat",
+   "title": "서비스 백엔드 개발",
+   "url": "https://jasoseol.com/recruit/107810",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://daoift3qrrnil.cloudfront.net/employment_companies/images/000/107/810/webp/jss_hashed_2a4a4442423772e080c1_20260805T150402_CI_%ED%94%84%EB%A1%9C%ED%95%84_%EC%9D%B4%EB%AF%B8%EC%A7%80.webp?1798440800"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
+  }
+ ]
+}

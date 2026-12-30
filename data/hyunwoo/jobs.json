@@ -17476,5 +17476,42 @@
       "change": "재게시",
       "_key": "saramin:55950891"
     }
+  ],
+  "site_status": [
+    {
+      "site": "잡플래닛",
+      "state": "blocked",
+      "note": "봇 차단"
+    },
+    {
+      "site": "로켓펀치",
+      "state": "blocked",
+      "note": "봇 차단"
+    },
+    {
+      "site": "직행",
+      "state": "blocked",
+      "note": "접근 거부"
+    },
+    {
+      "site": "프로그래머스",
+      "state": "gone",
+      "note": "사이트 없어짐"
+    },
+    {
+      "site": "캐치",
+      "state": "box",
+      "note": "깃허브 차단, 제 컴퓨터에서 수집"
+    },
+    {
+      "site": "인크루트",
+      "state": "box",
+      "note": "깃허브 차단, 제 컴퓨터에서 수집"
+    },
+    {
+      "site": "원티드",
+      "state": "light",
+      "note": "아침에 가볍게만 확인"
+    }
   ]
 }

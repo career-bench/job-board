@@ -222,7 +222,3 @@ body.cmode #poster{display:none!important}
 .tchip .n{opacity:.7;font-weight:600;margin-left:2px}
 .tchip.on{background:#0F172A;border-color:#0F172A;color:#fff}
 .tchip.tclear{border-style:dashed;color:#64748B}
-.sitestatus{margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;line-height:1.6;color:#CBD5E1;overflow-wrap:anywhere}
-.sitestatus[hidden],body.cmode .sitestatus{display:none!important}
-.sitestatus b{font-weight:600;color:#E2E8F0}
-.sitestatus .ss-fail{color:#FDE68A;font-weight:700}

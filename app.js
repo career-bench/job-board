@@ -39,33 +39,6 @@ function norm(j,i){const dl=j.deadline_now||j.deadline||'';const region=pick(j,'
  _src:SRC_LABEL[j.source]||pick(j,'source','site','출처','platform')||srcFromUrl(j.url),_stack:pick(j,'stack','tech','skills','기술스택','스택','tags'),
  _reason:[pick(j,'reason','추천이유','추천 이유','why'),pick(j,'reason2')].filter(Boolean).join(' / '),_caution:pick(j,'caution','주의점','주의','note','notes','change'),
  _expOrig:pick(j,'exp_original','exp_raw','exp_text','experience','career'),_sal:pick(j,'salary','연봉'),_url:pick(j,'url','link','url_official','alt_url','alt')}}
-function showSiteStatus(d){const el=$('sitestatus');if(!el)return;el.hidden=true;el.innerHTML='';
- if(P!=='hyunwoo'||!d||!Array.isArray(d.site_status))return;
- try{
-  const list=d.site_status.filter(x=>x&&typeof x==='object'&&typeof x.site==='string'&&x.site.trim());
-  const labels=[['fail','⚠️ 오늘 실패: '],['blocked','상시 차단: '],['gone','사이트 없어짐: '],['box','제 컴퓨터 수집: '],['light','가볍게만: '],['ok','정상: ']];
-  const parts=[];
-  for(const [state,label] of labels){
-   const group=list.filter(x=>x.state===state);if(!group.length)continue;
-   let text;
-   if(state==='ok')text=group.length+'곳';
-   else if(state==='blocked'||state==='fail'){
-    const byNote=new Map();
-    group.forEach(x=>{const n=typeof x.note==='string'?x.note.trim():'';if(!byNote.has(n))byNote.set(n,[]);byNote.get(n).push(x.site)});
-    text=[...byNote].map(([n,ss])=>ss.join('·')+(n?'('+n+')':'')).join(', ');
-   }else text=group.map(x=>x.site).join('·');
-   const tip=group.map(x=>x.site+(typeof x.note==='string'&&x.note?' — '+x.note:'')).join(String.fromCharCode(10));
-   parts.push('<span class="ss-group'+(state==='fail'?' ss-fail':'')+'" title="'+esc(tip)+'">'+esc(label+text)+'</span>');
-  }
-  if(!parts.length)return;
-  let date='';
-  if(typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date))date=d.date;
-  else if(d.as_of||d.generated_at){const t=new Date(d.as_of||d.generated_at);if(!isNaN(t.getTime()))date=kstDate(t)}
-  const day=date?' ('+Number(date.slice(5,7))+'/'+Number(date.slice(8,10))+' 기준)':'';
-  el.innerHTML='<b>📡 수집 상태'+esc(day)+'</b>'+parts.map(p=>'<span class="ss-sep" aria-hidden="true"> · </span>'+p).join('');
-  el.hidden=false;
- }catch(e){el.hidden=true;el.innerHTML=''}
-}
 Promise.all([
 fetch('skills.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
 fetch('data/'+P+'/jobs.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())
@@ -73,7 +46,6 @@ fetch('data/'+P+'/jobs.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())
  initSkills(sk||SKILL_FALLBACK);
  const items=(Array.isArray(d)?d:d.items)||[];jobs=items.map(norm).map(prep).sort((a,b)=>(a._closed-b._closed)||(a._g-b._g)||((b.recommended?1:0)-(a.recommended?1:0))||((b.no_test?1:0)-(a.no_test?1:0))||((a._d??1e4)-(b._d??1e4))||((b._fin?1:0)-(a._fin?1:0)));byI=new Map(jobs.map(j=>[j._i,j]));TOPSRC=Array.isArray(d.top5)?d.top5:null;
  showFreshness(d);
- showSiteStatus(d);
  if(!jobs.length){$('updated').textContent='마지막 업데이트: -';$('counts').textContent='';$('top5').innerHTML='';$('list').innerHTML='<div class="empty">📭 아직 공고 데이터가 없어요</div>';setTab('today');return}
  const asOf=new Date(d.as_of||d.generated_at||'');
  $('updated').textContent='마지막 업데이트: '+(d.as_of?asOf.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' (KST)'+(isNaN(asOf.getTime())?'':' · '+relTime(asOf)):'알 수 없음');

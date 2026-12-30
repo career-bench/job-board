@@ -23,7 +23,7 @@ const HOST={'saramin':'사람인','wanted':'원티드','jumpit':'점핏','jobkor
 function srcFromUrl(u){try{const h=new URL(u).hostname;for(const k in HOST)if(h.includes(k))return HOST[k]+' (링크 기준)';return h.replace(/^www\./,'')}catch(e){return ''}}
 function norm(j,i){const dl=j.deadline_now||j.deadline||'';const region=pick(j,'region','location','지역','loc','area','address');const exp=pick(j,'exp_tier','experience','경력','exp_original','exp_raw','exp_text','career');
  const d=dday(dl);return{...j,_i:i,_g:({S:0,A:1,B:2}[j.grade]??3),_id:j.job_id||j.url||('i'+i),_dl:dl,_d:d,_region:region,_r1:(region.match(/^[가-힣]+/)||['미기재'])[0],_exp:exp||'미기재',
- _new:!!(j.new_today||j.new||j.new_since_1013),_ai:!!(j.ai_integration||/AI연동/.test(JSON.stringify(j.tags||j.tag||''))),_closed:(j.status&&j.status!=='open')||(d!==null&&d<0),_gone:d!==null&&d<-3,_desc:pick(j,'한줄설명','desc','description','설명'),
+ _fin:P==='hyunwoo'&&j.fintech===true,_new:!!(j.new_today||j.new||j.new_since_1013),_ai:!!(j.ai_integration||/AI연동/.test(JSON.stringify(j.tags||j.tag||''))),_closed:(j.status&&j.status!=='open')||(d!==null&&d<0),_gone:d!==null&&d<-3,_desc:pick(j,'한줄설명','desc','description','설명'),
  _src:SRC_LABEL[j.source]||pick(j,'source','site','출처','platform')||srcFromUrl(j.url),_stack:pick(j,'stack','tech','skills','기술스택','스택','tags'),
  _reason:[pick(j,'reason','추천이유','추천 이유','why'),pick(j,'reason2')].filter(Boolean).join(' / '),_caution:pick(j,'caution','주의점','주의','note','notes','change'),
  _expOrig:pick(j,'exp_original','exp_raw','exp_text','experience','career'),_sal:pick(j,'salary','연봉'),_url:pick(j,'url','link','url_official','alt_url','alt')}}
@@ -32,21 +32,22 @@ fetch('skills.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null
 fetch('data/'+P+'/jobs.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())
 ]).then(([sk,d])=>{
  initSkills(sk||SKILL_FALLBACK);
- const items=(Array.isArray(d)?d:d.items)||[];jobs=items.map(norm).map(prep).sort((a,b)=>(a._closed-b._closed)||(a._g-b._g)||((b.recommended?1:0)-(a.recommended?1:0))||((b.no_test?1:0)-(a.no_test?1:0))||((a._d??1e4)-(b._d??1e4)));byI=new Map(jobs.map(j=>[j._i,j]));TOPSRC=Array.isArray(d.top5)?d.top5:null;
+ const items=(Array.isArray(d)?d:d.items)||[];jobs=items.map(norm).map(prep).sort((a,b)=>(a._closed-b._closed)||(a._g-b._g)||((b.recommended?1:0)-(a.recommended?1:0))||((b.no_test?1:0)-(a.no_test?1:0))||((a._d??1e4)-(b._d??1e4))||((b._fin?1:0)-(a._fin?1:0)));byI=new Map(jobs.map(j=>[j._i,j]));TOPSRC=Array.isArray(d.top5)?d.top5:null;
  showFreshness(d);
  if(!jobs.length){$('updated').textContent='마지막 업데이트: -';$('counts').textContent='';$('top5').innerHTML='';$('list').innerHTML='<div class="empty">📭 아직 공고 데이터가 없어요</div>';setTab('today');return}
  const asOf=new Date(d.as_of||d.generated_at||'');
  $('updated').textContent='마지막 업데이트: '+(d.as_of?asOf.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' (KST)'+(isNaN(asOf.getTime())?'':' · '+relTime(asOf)):'알 수 없음');
- const g=k=>jobs.filter(j=>j.grade===k).length;$('counts').textContent=`총 ${jobs.length}건 · S${g('S')} / A${g('A')} / B${g('B')} · 🤖 ${jobs.filter(j=>j._ai).length}`;
+ const g=k=>jobs.filter(j=>j.grade===k).length;$('counts').textContent=`총 ${jobs.length}건 · S${g('S')} / A${g('A')} / B${g('B')} · 🤖 ${jobs.filter(j=>j._ai).length}${P==='hyunwoo'?' · 💳 '+jobs.filter(j=>j._fin).length:''}`;
  [...new Set(jobs.map(j=>j._r1))].sort().forEach(r=>$('region').add(new Option(r,r)));
  [...new Set(jobs.map(j=>j._exp))].sort().forEach(r=>$('exp').add(new Option(r,r)));ST.forEach(s=>$('mystat').add(new Option(s,s)));setTab('today')})
  .catch(e=>{$('list').innerHTML='<div class="empty">📭 아직 공고 데이터가 없어요</div>';$('updated').textContent='마지막 업데이트: -'});
 function prep(j){j._sk=jobSkills(j);j._hay=[j.company,j.title,j.role,j._stack,j._src,j._region,j._desc,(j._sk||[]).map(t=>t.label).join(' ')].join(' ').toLowerCase();return j}
 const PAGE=30;let L=[],shown=0,byI=new Map(),qT;const LIST=$('list'),tpl=document.createElement('template');
-['grade','region','exp','mystat','ai','rec'].forEach(id=>$(id).addEventListener('input',render));
+['grade','region','exp','mystat','ai','rec','fintech'].forEach(id=>{if($(id))$(id).addEventListener('input',render)});
 $('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(render,200)});
+function finOn(){return P==='hyunwoo'&&!!$('fintech')&&$('fintech').checked}
 function filt(){const q=$('q').value.trim().toLowerCase(),gr=$('grade').value,rg=$('region').value,ex=$('exp').value,ms=$('mystat').value,ai=$('ai').checked,rc=$('rec')&&$('rec').checked;
- return jobs.filter(j=>!j._gone&&(!gr||j.grade===gr)&&(!rg||j._r1===rg)&&(!ex||j._exp===ex)&&(!ai||j._ai)&&(!rc||j.recommended)&&(!ms||(ms==='none'?!saved[j._id]:saved[j._id]===ms))&&(!q||j._hay.includes(q)))}
+ return jobs.filter(j=>!j._gone&&(!gr||j.grade===gr)&&(!rg||j._r1===rg)&&(!ex||j._exp===ex)&&(!ai||j._ai)&&(!finOn()||j._fin)&&(!rc||j.recommended)&&(!ms||(ms==='none'?!saved[j._id]:saved[j._id]===ms))&&(!q||j._hay.includes(q)))}
 function nodes(html){tpl.innerHTML=html;return tpl.content}
 let io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{rootMargin:'800px'});
 function more(n){if(shown>=L.length)return;const end=Math.min(L.length,n||shown+PAGE);const s=$('sentinel');
@@ -70,11 +71,11 @@ function dlabel(j){const d=j._d;return d===null?esc(j._dl||'미기재'):d<0?'마
 function card(j){if(view==='compact'&&!open.has(j._id))return row(j);return full(j)}
 function row(j){const d=j._d;
  return `<div id="c${j._i}" data-i="${j._i}" class="rowc${j._closed?' closed':''}"><span class="b g-${esc(j.grade)}">${esc(j.grade)}</span>${j.recommended?'<span class="b rec">👍 추천</span>':''}<span class="b ${d!==null&&d>=0&&d<=1?'urgent':'dd'}">${dlabel(j)}</span>
- <div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._new?'📌':''}${saved[j._id]?' '+ICON[saved[j._id]]:''}</div><div class="rp">${esc(j.title||j.role)}</div><div class="rs">${[j._region,j._exp==='미기재'?'':j._exp].filter(Boolean).map(esc).join(' · ')}${j._sk&&j._sk.length?' · '+j._sk.slice(0,3).map(t=>esc(t.label)).join(' · '):''}</div></div>
+ <div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._fin?'💳':''}${j._new?'📌':''}${saved[j._id]?' '+ICON[saved[j._id]]:''}</div><div class="rp">${esc(j.title||j.role)}</div><div class="rs">${[j._region,j._exp==='미기재'?'':j._exp].filter(Boolean).map(esc).join(' · ')}${j._sk&&j._sk.length?' · '+j._sk.slice(0,3).map(t=>esc(t.label)).join(' · '):''}</div></div>
  <a class="rl" href="${esc(j._url)}" target="_blank" rel="noopener">↗</a></div>`}
 function full(j){const d=j._d;let db=d===null?esc(j._dl||'기한 미기재'):d<0?'마감':d===0?'오늘 마감':d===1?'내일 마감':'D-'+d;
  const f=[['출처',j._src],['지역',j._region],['경력',j._exp+(j._expOrig&&j._expOrig!==j._exp?' ('+j._expOrig+')':'')],['스택',j._stack],['연봉',j._sal],['마감',j._dl],['추천 이유',j._reason],['주의',j._caution]].filter(([k,v])=>v&&!MISS.test(v));
- return `<div id="c${j._i}" data-i="${j._i}" class="card${j._closed?' closed':''}"><div class="top"><span class="b g-${esc(j.grade)}">${esc(j.grade)}</span><span class="b ${d!==null&&d>=0&&d<=1?'urgent':'dd'}">${db}</span>${j._new?'<span class="b new">📌 신규</span>':''}${j._ai?'<span class="b ai">🤖 AI연동</span>':''}${j.recommended?'<span class="b rec">👍 추천</span>':''}</div>${j.recommended&&j.recommend_reason?'<div class="recr">👍 '+esc(j.recommend_reason)+'</div>':''}
+ return `<div id="c${j._i}" data-i="${j._i}" class="card${j._closed?' closed':''}"><div class="top"><span class="b g-${esc(j.grade)}">${esc(j.grade)}</span><span class="b ${d!==null&&d>=0&&d<=1?'urgent':'dd'}">${db}</span>${j._new?'<span class="b new">📌 신규</span>':''}${j._ai?'<span class="b ai">🤖 AI연동</span>':''}${j._fin?'<span class="b fintech">💳 핀테크</span>':''}${j.recommended?'<span class="b rec">👍 추천</span>':''}</div>${j.recommended&&j.recommend_reason?'<div class="recr">👍 '+esc(j.recommend_reason)+'</div>':''}
  ${view==='compact'?'<button type="button" class="fold">접기 ▲</button>':''}<div class="co">${esc(j.company)}</div><div class="ti"><a href="${esc(j._url)}" target="_blank" rel="noopener">${esc(j.title||j.role)} ↗</a></div>
  <dl>${f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${j._desc?`<div class="desc">${esc(j._desc)}</div>`:''}
  ${j._sk&&j._sk.length?skillChips(j._sk,8):''}
@@ -90,10 +91,10 @@ function topList(){const ok=j=>!j._closed&&!j._gone&&!['탈락','패스','지원
 function renderTop(){const el=$('top5');if(!el||!jobs.length)return;const L=topList();
  el.innerHTML=`<button class="toph" onclick="topOpen=!topOpen;localStorage.setItem('jobboard-top',topOpen?'1':'0');renderTop()">🔥 오늘 꼭 볼 TOP ${L.length} <span>${topOpen?'접기 ▲':'펼치기 ▼'}</span></button>`+(topOpen?L.map(({j,why},n)=>{const d=j._d;
  return `<div class="ti5" onclick="goTo(${j._i})"><span class="rk">${n+1}</span><span class="b g-${esc(j.grade)}">${esc(j.grade)}</span><span class="b ${d!==null&&d>=0&&d<=1?'urgent':'dd'}">${dlabel(j)}</span>
- <div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._new?'📌':''}</div><div class="rp">${esc(j.title||j.role)}</div><div class="rs why">${esc(why)}</div></div>
+ <div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._fin?'💳':''}${j._new?'📌':''}</div><div class="rp">${esc(j.title||j.role)}</div><div class="rs why">${esc(why)}</div></div>
  <a class="rl" href="${esc(j._url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗</a></div>`}).join(''):'')}
 function goTo(i){const j=byI.get(i);open.add(j._id);let k=L.indexOf(j);
- if(k<0){['q','grade','region','exp','mystat'].forEach(x=>$(x).value='');$('ai').checked=false;render();k=L.indexOf(j)}
+ if(k<0){['q','grade','region','exp','mystat'].forEach(x=>$(x).value='');$('ai').checked=false;if($('fintech'))$('fintech').checked=false;render();k=L.indexOf(j)}
  if(k>=shown)more(k+1);let el=$('c'+i);if(el&&el.classList.contains('rowc')){repaint(j);el=$('c'+i)}
  if(el){el.style.contentVisibility='visible';el.scrollIntoView({block:'start'});requestAnimationFrame(()=>requestAnimationFrame(()=>el.scrollIntoView({block:'start'})));setTimeout(()=>{el.scrollIntoView({block:'start'});el.style.contentVisibility=''},350);el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}}
 
@@ -108,14 +109,14 @@ $('t-today').onclick=()=>setTab('today');$('t-open').onclick=()=>setTab('open');
 function todayChips(sk,max){const a=sk||[];if(!a.length)return '';const m=max||5;return `<div class="skls small">${a.slice(0,m).map(t=>`<span class="skl">${esc(t.label)}</span>`).join('')}${a.length>m?`<span class="skl more">+${a.length-m}</span>`:''}</div>`}
 function todayRow(j){const d=j._d;const dcls=d!==null&&d>=0&&d<=1?'urgent':d!==null&&d>=2&&d<=3?'soon':'dd';
  return `<div class="tj" data-i="${j._i}" onclick="goFromToday(${j._i})" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){goFromToday(${j._i})}"><span class="b g-${esc(j.grade)}">${esc(j.grade)}</span><span class="b ${dcls}">${dlabel(j)}</span>
- <div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._new?'📌':''}${saved[j._id]?' '+ICON[saved[j._id]]:''}</div><div class="rp">${esc(j.title||j.role)}</div><div class="rs">${[j._region,j._exp==='미기재'?'':j._exp,j._src].filter(Boolean).map(esc).join(' · ')}</div>${todayChips(j._sk,5)}</div>
+ <div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._fin?'💳':''}${j._new?'📌':''}${saved[j._id]?' '+ICON[saved[j._id]]:''}</div><div class="rp">${esc(j.title||j.role)}</div><div class="rs">${[j._region,j._exp==='미기재'?'':j._exp,j._src].filter(Boolean).map(esc).join(' · ')}</div>${todayChips(j._sk,5)}</div>
  <a class="rl" href="${esc(j._url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗</a></div>`}
 function goFromToday(i){setTab('open');goTo(i)}
 function renderToday(){const el=$('today');if(!el)return;if(!jobs.length){el.innerHTML='<div class="empty">📭 아직 공고 데이터가 없어요</div>';return}
  const skip=new Set(['지원함','탈락','패스']);const act=jobs.filter(j=>!j._closed&&!j._gone);const active=act.filter(j=>!skip.has(saved[j._id]));
  const soon=active.filter(j=>j._d!==null&&j._d>=0&&j._d<=3).sort((a,b)=>a._d-b._d||a._g-b._g);
  const cut=kstDate(new Date(NOW.getTime()-3*864e5)),todayK=kstDate(NOW);
- const recentAll=active.filter(j=>{const fs=String(j.first_seen||'').slice(0,10);return fs>=cut&&fs<=todayK}).sort((a,b)=>a._g-b._g||((a._d??1e4)-(b._d??1e4)));
+ const recentAll=active.filter(j=>{const fs=String(j.first_seen||'').slice(0,10);return fs>=cut&&fs<=todayK}).sort((a,b)=>a._g-b._g||((a._d??1e4)-(b._d??1e4))||((b._fin?1:0)-(a._fin?1:0)));
  const soonIds=new Set(soon.map(j=>j._id));const recent=recentAll.filter(j=>!soonIds.has(j._id));const recentShow=recent.slice(0,8);const soonShow=soon.slice(0,8);
  const skCount={};active.forEach(j=>(j._sk||[]).forEach(t=>{skCount[t.id]=(skCount[t.id]||0)+1}));const topSk=Object.keys(skCount).sort((a,b)=>skCount[b]-skCount[a]).slice(0,8).map(id=>SKILL_BY_ID[id]||{id,label:id});
  const nSoon=soon.length,nRec=recentAll.length,nAct=act.length;
@@ -127,11 +128,11 @@ function renderToday(){const el=$('today');if(!el)return;if(!jobs.length){el.inn
  ${recentShow.length?`<div class="tlist">${recentShow.map(todayRow).join('')}</div>${recent.length>recentShow.length?`<div class="tmore-row">외 ${recent.length-recentShow.length}건은 <button type="button" class="linkbtn" onclick="setTab('open')">진행 중 탭</button>에서 볼 수 있어요.</div>`:''}`:'<div class="tempty">최근 3일 사이 새로 수집된 공고가 없어요.</div>'}</section>
  <section class="tsec study-card"><div class="study-in"><div><span class="tdy-eyebrow">STUDY DECK</span><h3>부족한 스택, 오늘 조금씩</h3><p>이 보드에서 자주 보이는 스택과 코테·Java·SQL·CS·면접을 study-deck에서 이어서 공부하세요.</p>${topSk.length?`<div class="skls">${topSk.map(t=>`<a class="skl link" href="${esc(studyUrl([t.id]))}" target="_blank" rel="noopener">${esc(t.label)} <span class="n">${skCount[t.id]}</span> →</a>`).join('')}</div>`:''}</div><a class="study-go" href="${SKILL_URL}" target="_blank" rel="noopener">Study Deck 열기 ↗</a></div></section>`}
 function renderArch(){if(!ARCH)return;const q=$('q').value.trim().toLowerCase(),gr=$('grade').value;
- const L=ARCH.filter(j=>(!gr||j.grade===gr)&&(!$('ai').checked||j._ai)&&(!q||[j.company,j.title,j.role,j._stack,j._region,j._desc,j._ar].join(' ').toLowerCase().includes(q)));
+ const L=ARCH.filter(j=>(!gr||j.grade===gr)&&(!$('ai').checked||j._ai)&&(!finOn()||j._fin)&&(!q||[j.company,j.title,j.role,j._stack,j._region,j._desc,j._ar].join(' ').toLowerCase().includes(q)));
  const G={};L.forEach(j=>{const m=String(j._dl).match(/(\d{4})-(\d{2})/)||String(j._ca).match(/(\d{4})-(\d{2})/);const k=m?`${m[1]}년 ${+m[2]}월`:'기한 미상';(G[k]=G[k]||[]).push(j)});
  const ks=Object.keys(G).sort().reverse();
  $('arch').innerHTML=`<p class="ainfo">지난 공고 ${L.length}건 (마감·목록 제외 공고를 계속 보관해요)</p>`+(ks.length?ks.map(k=>`<h3 class="mon">${k} <small>${G[k].length}건</small></h3>`+G[k].sort((a,b)=>String(b._dl).localeCompare(String(a._dl))).map(j=>
- `<div class="rowc closedrow"><span class="b g-${esc(j.grade)}">${esc(j.grade||'-')}</span><div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${saved[j._id]?' '+ICON[saved[j._id]]+' '+esc(saved[j._id]):''}</div>
+ `<div class="rowc closedrow"><span class="b g-${esc(j.grade)}">${esc(j.grade||'-')}</span><div class="rm"><div class="rt"><b>${esc(j.company)}</b> ${j._ai?'🤖':''}${j._fin?'💳':''}${saved[j._id]?' '+ICON[saved[j._id]]+' '+esc(saved[j._id]):''}</div>
  <div class="rp">${esc(j.title||j.role)}</div><div class="rs">마감 ${esc(String(j._dl||'-').slice(0,10))} · 보관 ${esc(j._ca)}${j._ar?' · '+esc(j._ar):''}</div></div>
  <a class="rl" href="${esc(j._url)}" target="_blank" rel="noopener">↗</a></div>`).join('')).join(''):(ARCH.length?'<p>조건에 맞는 지난 공고가 없어요.</p>':'<div class="empty">📭 아직 지난 공고가 없어요</div>'))}
 
@@ -148,6 +149,19 @@ $('people').addEventListener('click',e=>{const b=e.target.closest('button[data-p
  Promise.allSettled([get(''),get('?start='+k)]).then(([t,d])=>{if(t.status!=='fulfilled')return;const el=$('visits');
   el.textContent='👀 방문자 '+fmt(t.value.count)+(d.status==='fulfilled'?' · 오늘 '+fmt(d.value.count):'');el.hidden=false})})();
 
+/* 💳 핀테크 필터 (hyunwoo 채용 보드 only) */
+if(P==='hyunwoo'){
+ const fl=document.createElement('label');fl.id='fintech-filter';
+ fl.innerHTML='<input type="checkbox" id="fintech"> 💳 핀테크만';
+ $('ai').closest('label').insertAdjacentElement('afterend',fl);
+ $('fintech').addEventListener('input',()=>render());
+ if(QP.get('fintech')==='1'&&QP.get('tab')!=='poster'){
+  $('fintech').checked=true;
+  const _fs=setTab;let first=true;
+  setTab=function(t){if(first&&t==='today'){first=false;t='open'}return _fs(t)};
+  ['t-today','t-open','t-arch'].forEach(id=>$(id).addEventListener('click',()=>{first=false},true));
+ }
+}
 /* 🖼 포스터 확인 탭 (hyunwoo only) — data/hyunwoo/posters.json, 확인함 상태는 localStorage */
 (function(){
  if(P!=='hyunwoo')return;

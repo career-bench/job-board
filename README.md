@@ -1,13 +1,13 @@
 # 📋 Job Board — 백엔드 신입 채용 보드
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen?logo=github)](https://henu-1004.github.io/job-board/)
-[![Last commit](https://img.shields.io/github/last-commit/henu-1004/job-board?label=last%20update)](https://github.com/henu-1004/job-board/commits/main)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen?logo=github)](https://career-bench.github.io/job-board/)
+[![Last commit](https://img.shields.io/github/last-commit/career-bench/job-board?label=last%20update)](https://github.com/career-bench/job-board/commits/main)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
 > Java/Spring 백엔드 신입 채용 현황을 매일 아침 자동 수집해 S/A/B로 등급을 매긴 개인 채용 보드
 
-## 👉 [**henu-1004.github.io/job-board 바로가기**](https://henu-1004.github.io/job-board/)
+## 👉 [**henu-1004.github.io/job-board 바로가기**](https://career-bench.github.io/job-board/)
 
 <p align="center"><img src="docs/screenshot.png" alt="자세히 보기" width="300"> <img src="docs/screenshot-compact.png" alt="간략히 보기" width="300"></p>
 
@@ -15,7 +15,7 @@
 
 - **☀️ 오늘 탭 (기본 진입)** — 마감 임박(D-3, 최대 8건) · 최근 3일 수집 공고 · 자주 보이는 스택 칩(→ study-deck 딥링크) · study-deck 바로가기를 한 화면에 모은 오늘의 브리핑. 항목을 탭하면 진행 중 탭의 해당 카드로 이동
 - **⏱ 신선도 경고 배너** — `as_of` 가 지금보다 48시간 넘게 오래되면 상단에 빨간 배너로 알림 (예: `?now=2026-12-25T00:00:00+09:00` 처럼 `now` 파라미터로 시점을 바꿔 확인 가능)
-- **🏷️ 스킬 태그 + study-deck 딥링크** — 각 카드의 스택을 `skills.json` 사전(63태그)으로 정규화해 칩으로 표시하고, `https://henu-1004.github.io/study-deck/?skills=java,spring-boot…` 링크로 연결
+- **🏷️ 스킬 태그 + study-deck 딥링크** — 각 카드의 스택을 `skills.json` 사전(63태그)으로 정규화해 칩으로 표시하고, `https://career-bench.github.io/study-deck/?skills=java,spring-boot…` 링크로 연결
 - **🔥 오늘 꼭 볼 TOP 5** — 등급·마감 임박·신규·AI연동 점수로 고른 5건 (탭하면 해당 카드로 이동)
 - **🗂️ 지난 공고 탭** — 마감·목록에서 빠진 공고를 영구 보관, 마감 월별로 묶어 검색·등급·🤖 필터 (내 지원 상태도 표시)
 - **등급 정렬** — S → A → B, 같은 등급 안에서는 마감 임박 순

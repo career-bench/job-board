@@ -1,11 +1,106 @@
 {
- "updated": "2026-12-30T11:38+09:00",
+ "updated": "2026-12-31T09:28+09:00",
  "ignored": [
   "jobkorea:50610780",
   "jobkorea:50611237",
   "saramin:55951802"
  ],
  "items": [
+  {
+   "site": "saramin",
+   "id": "55962902",
+   "source": "사람인",
+   "company": "(주)이즈파크",
+   "title": "[이즈파크] 풀스택 개발자 채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55962902",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://ispark.kr/html/_skin/img/etc/recruit_ispark_homepage.png"
+   ],
+   "deadline": "2027-01-08",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "site": "saramin",
+   "id": "55961405",
+   "source": "사람인",
+   "company": "커리어코드",
+   "title": "[27년공채] 중견기업 ㈜삼화양행 정규직 채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55961405",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "2027-01-29",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "site": "saramin",
+   "id": "55960896",
+   "source": "사람인",
+   "company": "커리어코드",
+   "title": "[27년공채]---삼성1차반도체---정규직---1인기숙사가능",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55960896",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "2027-01-29",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "site": "saramin",
+   "id": "55959993",
+   "source": "사람인",
+   "company": "(주)정식품",
+   "title": "[정식품] 2027년 상반기 신입사원 공개채용(공장관리)",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55959993",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://www.saraminimage.co.kr/recruitimage/D.webp"
+   ],
+   "deadline": "2027-01-04",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "site": "saramin",
+   "id": "55742292",
+   "source": "사람인",
+   "company": "㈜아이엠아이",
+   "title": "아이엠아이에서 동료를 모집합니다.(전주/Back-End개발자)",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55742292",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "site": "catch",
+   "id": "589538",
+   "source": "캐치",
+   "company": "미창석유공업",
+   "title": "2027년 신입사원 채용",
+   "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/589538",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "2027-01-11",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
+  {
+   "site": "careers",
+   "id": "nhqv:107093",
+   "source": "careers",
+   "company": "NH투자증권",
+   "title": "[경력직수시채용] 디지털사업부 디지털프로덕트본부 AI&데이터지원부(AI엔지니어)",
+   "url": "https://nhqv.recruiter.co.kr/career/jobs/107093",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31"
+  },
   {
    "site": "saramin",
    "id": "55956012",
@@ -33,7 +128,7 @@
     "https://pds.saramin.co.kr/recruit/recruit/202612/29/db60f1_e078-cb8607_recruit.png"
    ],
    "first_seen": "2026-12-30",
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "deadline": "2027-01-31"
   },
   {
@@ -185,7 +280,7 @@
     "https://daoift3qrrnil.cloudfront.net/employment_companies/images/000/107/810/webp/jss_hashed_2a4a4442423772e080c1_20260805T150402_CI_%ED%94%84%EB%A1%9C%ED%95%84_%EC%9D%B4%EB%AF%B8%EC%A7%80.webp?1798440800"
    ],
    "first_seen": "2026-12-30",
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "deadline": "2027-02-25"
   }
  ]

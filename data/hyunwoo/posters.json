@@ -1,93 +1,19 @@
 {
  "updated": "2026-12-31T09:28+09:00",
  "ignored": [
+  "catch:589538",
+  "jasoseol:107810",
   "jobkorea:50610780",
   "jobkorea:50611237",
-  "saramin:55951802"
+  "saramin:55742292",
+  "saramin:55951802",
+  "saramin:55954838",
+  "saramin:55959993",
+  "saramin:55960896",
+  "saramin:55961405",
+  "saramin:55962902"
  ],
  "items": [
-  {
-   "site": "saramin",
-   "id": "55962902",
-   "source": "사람인",
-   "company": "(주)이즈파크",
-   "title": "[이즈파크] 풀스택 개발자 채용",
-   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55962902",
-   "reason": "글자를 거의 읽지 못함",
-   "images": [
-    "https://ispark.kr/html/_skin/img/etc/recruit_ispark_homepage.png"
-   ],
-   "deadline": "2027-01-08",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
-  {
-   "site": "saramin",
-   "id": "55961405",
-   "source": "사람인",
-   "company": "커리어코드",
-   "title": "[27년공채] 중견기업 ㈜삼화양행 정규직 채용",
-   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55961405",
-   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
-   "images": [],
-   "deadline": "2027-01-29",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
-  {
-   "site": "saramin",
-   "id": "55960896",
-   "source": "사람인",
-   "company": "커리어코드",
-   "title": "[27년공채]---삼성1차반도체---정규직---1인기숙사가능",
-   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55960896",
-   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
-   "images": [],
-   "deadline": "2027-01-29",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
-  {
-   "site": "saramin",
-   "id": "55959993",
-   "source": "사람인",
-   "company": "(주)정식품",
-   "title": "[정식품] 2027년 상반기 신입사원 공개채용(공장관리)",
-   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55959993",
-   "reason": "글자를 거의 읽지 못함",
-   "images": [
-    "https://www.saraminimage.co.kr/recruitimage/D.webp"
-   ],
-   "deadline": "2027-01-04",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
-  {
-   "site": "saramin",
-   "id": "55742292",
-   "source": "사람인",
-   "company": "㈜아이엠아이",
-   "title": "아이엠아이에서 동료를 모집합니다.(전주/Back-End개발자)",
-   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55742292",
-   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
-   "images": [],
-   "deadline": "",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
-  {
-   "site": "catch",
-   "id": "589538",
-   "source": "캐치",
-   "company": "미창석유공업",
-   "title": "2027년 신입사원 채용",
-   "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/589538",
-   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
-   "images": [],
-   "deadline": "2027-01-11",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
   {
    "site": "careers",
    "id": "nhqv:107093",
@@ -115,21 +41,6 @@
    "first_seen": "2026-12-30",
    "last_seen": "2026-12-30",
    "deadline": "2027-01-28"
-  },
-  {
-   "site": "saramin",
-   "id": "55954838",
-   "source": "사람인",
-   "company": "(주)엔키에이엑스",
-   "title": "[ANKEY AX (구 탑코미디어)] 회계 담당자 채용 (탑툰·탑툰챗)",
-   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55954838",
-   "reason": "글자를 거의 읽지 못함",
-   "images": [
-    "https://pds.saramin.co.kr/recruit/recruit/202612/29/db60f1_e078-cb8607_recruit.png"
-   ],
-   "first_seen": "2026-12-30",
-   "last_seen": "2026-12-31",
-   "deadline": "2027-01-31"
   },
   {
    "site": "saramin",
@@ -267,21 +178,6 @@
    ],
    "first_seen": "2026-12-30",
    "last_seen": "2026-12-30"
-  },
-  {
-   "site": "jasoseol",
-   "id": "107810",
-   "source": "자소설닷컴",
-   "company": "NHN waplat",
-   "title": "서비스 백엔드 개발",
-   "url": "https://jasoseol.com/recruit/107810",
-   "reason": "글자를 거의 읽지 못함",
-   "images": [
-    "https://daoift3qrrnil.cloudfront.net/employment_companies/images/000/107/810/webp/jss_hashed_2a4a4442423772e080c1_20260805T150402_CI_%ED%94%84%EB%A1%9C%ED%95%84_%EC%9D%B4%EB%AF%B8%EC%A7%80.webp?1798440800"
-   ],
-   "first_seen": "2026-12-30",
-   "last_seen": "2026-12-31",
-   "deadline": "2027-02-25"
   }
  ]
 }

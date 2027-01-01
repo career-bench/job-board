@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:28+09:00",
+ "updated": "2027-01-01T09:42+09:00",
  "ignored": [
   "catch:589538",
   "jasoseol:107810",
@@ -14,6 +14,137 @@
   "saramin:55962902"
  ],
  "items": [
+  {
+   "site": "saramin",
+   "id": "55975219",
+   "source": "사람인",
+   "company": "(주)커리어넷",
+   "title": "[다이텍연구원] 상반기(계약) 연구개발직 채용 공고",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55975219",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://pds.saramin.co.kr/recruit/recruit/202612/31/f6d213_6916-721943_recruit.png"
+   ],
+   "deadline": "2027-01-07",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "saramin",
+   "id": "55972219",
+   "source": "사람인",
+   "company": "(주)링커스",
+   "title": "(주)링커스 2027 상반기 채용공고 [성남지점]",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55972219",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://i.imgur.com/J1tF8tG.png"
+   ],
+   "deadline": "2027-03-01",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "saramin",
+   "id": "55972202",
+   "source": "사람인",
+   "company": "(주)링커스",
+   "title": "(주)링커스 2027 상반기 채용공고 [부천지점]",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55972202",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://i.imgur.com/J1tF8tG.png"
+   ],
+   "deadline": "2027-03-01",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "saramin",
+   "id": "55972187",
+   "source": "사람인",
+   "company": "(주)링커스",
+   "title": "(주)링커스 2027 상반기 채용공고 [부산본사]",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55972187",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://i.imgur.com/J1tF8tG.png"
+   ],
+   "deadline": "2027-03-01",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "saramin",
+   "id": "55972176",
+   "source": "사람인",
+   "company": "(주)링커스",
+   "title": "(주)링커스 2027 상반기 채용공고 [대구지점]",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55972176",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://i.imgur.com/J1tF8tG.png"
+   ],
+   "deadline": "2027-03-01",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "saramin",
+   "id": "55972163",
+   "source": "사람인",
+   "company": "(주)링커스",
+   "title": "(주)링커스 2027 상반기 채용공고 [울산지점]",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55972163",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://i.imgur.com/J1tF8tG.png"
+   ],
+   "deadline": "2027-03-01",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "saramin",
+   "id": "55922799",
+   "source": "사람인",
+   "company": "커리어코드",
+   "title": "[27년공채] 포레스트리솜 [조리팀] 정규직채용",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55922799",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "2027-01-23",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "careers",
+   "id": "megazone:IVCrBrl9",
+   "source": "careers",
+   "company": "메가존클라우드",
+   "title": "[메가존클라우드] Data Engineer(데이터 엔지니어)",
+   "url": "https://career.megazone.com/job_posting/IVCrBrl9",
+   "reason": "글자를 거의 읽지 못함",
+   "images": [
+    "https://image.ninehire.com/brand/f3b6f7b0-94a2-11ec-990c-a70e6ab23542/a7be42f0-6634-11ed-b29c-37e0db45cc51.jpg"
+   ],
+   "deadline": "",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "site": "careers",
+   "id": "kbank:137919",
+   "source": "careers",
+   "company": "케이뱅크",
+   "title": "BaaS 플랫폼/계정계 수신 개발 및 운영 담당자",
+   "url": "https://kbank.recruiter.co.kr/career/jobs/137919",
+   "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
+   "images": [],
+   "deadline": "",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
   {
    "site": "careers",
    "id": "nhqv:107093",
@@ -82,7 +213,7 @@
    "reason": "본문이 짧고 포스터 이미지 URL을 찾지 못함",
    "images": [],
    "first_seen": "2026-12-30",
-   "last_seen": "2026-12-30",
+   "last_seen": "2027-01-01",
    "deadline": "2027-01-25"
   },
   {
